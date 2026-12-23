@@ -1,0 +1,64 @@
+name: Publish Atlas portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atlas-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Import verified Atlas V6 source (first run only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f dist/index.html ]; then
+            archive="$RUNNER_TEMP/atlas-v6-source.zip"
+            curl --fail --location --retry 3 --output "$archive" "https://arbab-world-atlas.solvevare-de-4286.chatgpt.site/atlas-v6-source.zip"
+            echo "01ec7873f8bf605ea42674aece5eaee314d481656fd22c40345fdd9e3960ac24  $archive" | sha256sum --check
+            unzip -o "$archive"
+            test -f dist/index.html
+            test "$(find dist/models -name '*.glb' | wc -l)" -eq 12
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md dist tools
+            git commit -m "Import Atlas V6 portfolio and original 3D assets"
+            git push origin HEAD:main
+          fi
+
+      - name: Validate source
+        run: |
+          test -f dist/index.html
+          test -f dist/main.js
+          test "$(find dist/models -name '*.glb' | wc -l)" -eq 12
+          touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy portfolio to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
