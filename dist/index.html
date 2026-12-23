@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Explore Arbab Shaikh's interactive 3D developer campus."><title>Arbab Shaikh — The Atlas V6</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="stage" aria-label="Interactive developer world"></main>
+<div id="loading"><div class="loader-mark">A<span>.</span></div><div class="load-track"><i></i></div><p id="loadtext">Preparing the 3D models</p></div>
+<header><div class="brand"><b>A<span>.</span></b><div><strong>Arbab Shaikh</strong><small>Full-stack developer · Karachi</small></div></div><div class="top-actions"><button id="sound" aria-label="Toggle sound">Sound off</button><button id="quality">Graphics: High</button><button id="reset">Reset</button></div></header>
+<section id="intro" class="glass"><span class="eyebrow">THE ATLAS</span><h1>My work.<br>In its own world.</h1><p>Drive through my developer campus, step inside each building and discover the work, experience and skills behind it.</p><div class="controls-info"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Drive</span><kbd>E</kbd><span>Interact</span></div><button id="start" class="primary">Explore the island</button></section>
+<div id="location"><span class="little-dot"></span><div><b id="location-name">Island campus</b><small id="location-hint">Drive to a marked entrance</small></div></div>
+<div id="map-card"><div class="map-head">Campus map <span id="progress">0/5 visited</span></div><canvas id="minimap" width="220" height="176"></canvas></div>
+<div id="prompt" hidden><button id="interact"><kbd>E</kbd><span id="prompt-text">Enter</span></button></div>
+<nav id="destinations" aria-label="Destinations"></nav>
+<div id="touch" aria-label="Driving controls"><button data-key="a" aria-label="Left">◀</button><div><button data-key="w" aria-label="Forward">▲</button><button data-key="s" aria-label="Backward">▼</button></div><button data-key="d" aria-label="Right">▶</button><button data-key=" " aria-label="Brake">■</button></div>
+<div id="walk-help" hidden>WASD to walk · Drag to look around · E to inspect <button id="exit">Exit building</button></div>
+<section id="exhibit" class="glass" hidden aria-live="polite"><button id="detail-close" aria-label="Close exhibit">×</button><small id="detail-tag"></small><h2 id="detail-title"></h2><p id="detail-description"></p><div id="detail-meta"></div><a class="primary" id="detail-link" hidden target="_blank" rel="noopener">Open</a></section>
+<div id="transition"></div><div id="toast" hidden></div>
+<section id="fallback" hidden><h1>Arbab Shaikh</h1><p>This device couldn't initialize WebGL. You can still explore the portfolio below.</p><div id="fallback-content"></div></section>
+<script type="module" src="main.js"></script></body></html>
